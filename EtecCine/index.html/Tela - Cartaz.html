@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EtecCine</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        body {
+            background-color: #11141a;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        /* CSS nav bar */
+        .navbar {
+            background-color: #000 !important;
+            padding: 10px 20px;
+        }
+
+        .navbar-brand {
+            color: #9400D3 !important;
+            font-weight: bold;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .navbar-nav .nav-link {
+            color: #ccc !important;
+            font-weight: normal;
+        }
+
+        .nav-link-btn {
+            background-color: #9400D3;
+            color: white !important;
+            border-radius: 5px;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cinema-section {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 20px 40px 20px;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            margin-top: 40px;
+            margin-bottom: 24px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: #9400D3;
+            text-transform: uppercase;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 24px;
+        }
+
+
+        .card-link {
+
+            color: inherit;
+            display: block;
+        }
+
+        .card {
+            background-color: #0c0a0e;
+            border: 2px solid #9400D3;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 20px rgba(148, 0, 211, 0.4);
+            border-color: #bd33ff;
+        }
+
+        .card-image {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 2 / 3;
+            border-bottom: 2px solid #9400D3;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .rating {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: #ffffff;
+            padding: 3px 7px;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .rating-l {
+            background-color: #00b050;
+        }
+
+        .rating-12 {
+            background-color: #f7c300;
+            color: #000;
+        }
+
+        .rating-14 {
+            background-color: #ff6600;
+        }
+
+        .rating-16 {
+            background-color: #ff0000;
+        }
+
+        .rating-18 {
+            background-color: #000000;
+            border: 1px solid #fff;
+        }
+
+        .badge {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 7px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-info {
+            padding: 12px;
+        }
+
+        .movie-title {
+            font-size: 0.95rem;
+            margin: 0 0 4px 0;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .movie-status {
+            font-size: 0.8rem;
+            color: #9ca3af;
+            margin: 0;
+        }
+
+        /*CSS Footer*/
+        footer {
+            background-color: #111;
+            border-top: 2px solid #2a043b;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #777;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="file:///C:/xampp/htdocs/EtecCine/EtecCine/index.html/Tela%20Home.html#em-breve">EtecCine</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+                aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav me-auto">
+                    <a class="nav-link active" aria-current="page" href="#"></a>
+                    <a class="nav-link" href="#"></a>
+                    <a class="nav-link" href="#"></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="cinema-section">
+
+        <h2 class="section-title">Filmes Em Estreia </h2>
+        <div class="cards-container">
+
+            <a href="file:///C:/xampp/htdocs/EtecCine/EtecCine/index.html/Tela%20Para%20assistir.html" class="card-link">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="../Imagens/aranha5.jpg" alt="Mestres do Universo">
+                    </div>
+                    <div class="card-info">
+                        <h3 class="movie-title">Homem-Aranha</h3>
+                        <p class="movie-status">Estreia em breve</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="" class="card-link">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="" alt="Eu & Você Na Toscana">
+                    </div>
+                    <div class="card-info">
+                        <h3 class="movie-title">Eu & Você Na Toscana</h3>
+                        <p class="movie-status">Disponível nos cinemas</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="" class="card-link">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="" alt="Super Mario Galaxy">
+                    </div>
+                    <div class="card-info">
+                        <h3 class="movie-title">Super Mario Galaxy - O Filme</h3>
+                        <p class="movie-status">Já em exibição</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="" class="card-link">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="" alt="Backrooms">
+                    </div>
+                    <div class="card-info">
+                        <h3 class="movie-title">Backrooms: Um Não-Lugar</h3>
+                        <p class="movie-status">Sessões às 21h00</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="" class="card-link">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="" alt="Filme 5">
+                    </div>
+                    <div class="card-info">
+                        <h3 class="movie-title">O Último Enigma</h3>
+                        <p class="movie-status">Em breve</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="" class="card-link">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="" alt="Filme 6">
+                    </div>
+                    <div class="card-info">
+                        <h3 class="movie-title">Crônicas de Cyberpunk</h3>
+                        <p class="movie-status">Pré-venda disponível</p>
+                    </div>
+                </div>
+            </a>
+
+        </div>
+
+        <h2 class="section-title">Ação e Aventura</h2>
+        <div class="cards-container">
+            <a href="" class="card-link">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="" alt="Filme">
+                    </div>
+                    <div class="card-info">
+                        <h3 class="movie-title">Perseguição em Alta Velocidade</h3>
+                        <p class="movie-status">Dublado / Legendado</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="" class="card-link">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="" alt="Filme">
+                    </div>
+                    <div class="card-info">
+                        <h3 class="movie-title">A Dinastia Proibida</h3>
+                        <p class="movie-status">Disponível em 3D</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="" class="card-link">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="" alt="Filme">
+                    </div>
+                    <div class="card-info">
+                        <h3 class="movie-title">A Jornada na Floresta</h3>
+                        <p class="movie-status">Sessões às 14h00</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="" class="card-link">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="" alt="Filme">
+                    </div>
+                    <div class="card-info">
+                        <h3 class="movie-title">Operação Resgate Brutal</h3>
+                        <p class="movie-status">Última Semana</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="" class="card-link">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="" alt="Filme">
+                    </div>
+                    <div class="card-info">
+                        <h3 class="movie-title">Horizonte de Fogo</h3>
+                        <p class="movie-status">Sala IMAX 3D</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="" class="card-link">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="" alt="Filme">
+                    </div>
+                    <div class="card-info">
+                        <h3 class="movie-title">O Templo Perdido</h3>
+                        <p class="movie-status">Estreia Quinta-feira</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <h2 class="section-title">Terror e Suspense</h2>
+        <div class="cards-container">
+            <a href="" class="card-link">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="" alt="Filme">
+                    </div>
+                    <div class="card-info">
+                        <h3 class="movie-title">Sussurros no Escuro</h3>
+                        <p class="movie-status">Sessões da Meia-Noite</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="" class="card-link">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="" alt="Filme">
+                    </div>
+                    <div class="card-info">
+                        <h3 class="movie-title">A Cabana Maldita 2</h3>
+                        <p class="movie-status">Somente Legendado</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="" class="card-link">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="" alt="Filme">
+                    </div>
+                    <div class="card-info">
+                        <h3 class="movie-title">Pesadelo Lúcido</h3>
+                        <p class="movie-status">Estreia Quinta-Feira</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="" class="card-link">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="" alt="Filme">
+                    </div>
+                    <div class="card-info">
+                        <h3 class="movie-title">O Espelho Deformado</h3>
+                        <p class="movie-status">Sala IMAX</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="" class="card-link">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="" alt="Filme">
+                    </div>
+                    <div class="card-info">
+                        <h3 class="movie-title">Entidade Oculta</h3>
+                        <p class="movie-status">Não recomendado para cardíacos</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="" class="card-link">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="" alt="Filme">
+                    </div>
+                    <div class="card-info">
+                        <h3 class="movie-title">O Sótão Esquecido</h3>
+                        <p class="movie-status">Últimos dias</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <h2 class="section-title">Animação e Família</h2>
+        <div class="cards-container">
+            <a href="" class="card-link">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="" alt="Filme">
+                    </div>
+                    <div class="card-info">
+                        <h3 class="movie-title">Aventuras no Espaço</h3>
+                        <p class="movie-status">Livre para todas as idades</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="" class="card-link">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="" alt="Filme">
+                    </div>
+                    <div class="card-info">
+                        <h3 class="movie-title">O Reino das Criaturas Mágicas</h3>
+                        <p class="movie-status">Disponível em 3D</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="" class="card-link">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="" alt="Filme">
+                    </div>
+                    <div class="card-info">
+                        <h3 class="movie-title">A Lenda do Dragão Dourado</h3>
+                        <p class="movie-status">Dublado</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="" class="card-link">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="" alt="Filme">
+                    </div>
+                    <div class="card-info">
+                        <h3 class="movie-title">Robôs em Missão Terra</h3>
+                        <p class="movie-status">Sessões Matinais</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="" class="card-link">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="" alt="Filme">
+                    </div>
+                    <div class="card-info">
+                        <h3 class="movie-title">Vale dos Dinossauros</h3>
+                        <p class="movie-status">Versão Estendida</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="" class="card-link">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="" alt="Filme">
+                    </div>
+                    <div class="card-info">
+                        <h3 class="movie-title">Ilha dos Brinquedos</h3>
+                        <p class="movie-status">Especial de Férias</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+    </section>
+
+    <footer>
+        <p> 2026 EtecCine.</p>
+    </footer>
+
+</body>
+
+</html>

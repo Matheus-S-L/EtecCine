@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EtecCine</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        /*CSS tela home*/
+        body {
+            background-color: #000000;
+            color: #eee;
+        }
+
+        /*CSS nav bar*/
+        .navbar {
+            background-color: #000 !important;
+            padding: 10px 20px;
+        }
+
+        .navbar-brand {
+            color: #9400D3 !important;
+            font-weight: bold;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .navbar-nav .nav-link {
+            color: #ccc !important;
+            font-weight: normal;
+        }
+
+        .nav-link-btn {
+            background-color: #9400D3;
+            color: white !important;
+            border-radius: 5px;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        /*CSS Carousel*/
+        #carouselExampleCaptions {
+            margin-top: 0;
+        }
+
+        .carousel-inner {
+            height: 80vh;
+        }
+
+        .carousel-item img {
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.6);
+        }
+
+        .carousel-caption {
+            top: 50%;
+            transform: translateY(-50%);
+            bottom: auto;
+            text-align: left;
+            left: 5%;
+            width: 50%;
+        }
+
+        .carousel-caption h5 {
+            color: #eee;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            font-weight: normal;
+            margin-bottom: 5px;
+        }
+
+        .carousel-caption p {
+            color: #fff;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            font-weight: bold;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .carousel-indicators {
+            margin-bottom: 10px;
+            left: 5%;
+            justify-content: flex-start;
+        }
+
+        .carousel-indicators [data-bs-target] {
+            width: 30px;
+            height: 4px;
+            background-color: rgba(255, 255, 255, 0.4);
+            border: none;
+            margin-right: 5px;
+        }
+
+        .carousel-indicators .active {
+            background-color: #9400D3;
+        }
+
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            background-image: none;
+            border-top: 3px solid #9400D3;
+            border-left: 3px solid #9400D3;
+            width: 15px;
+            height: 15px;
+        }
+
+        .carousel-control-prev-icon {
+            transform: rotate(-45deg);
+        }
+
+        .carousel-control-next-icon {
+            transform: rotate(135deg);
+        }
+
+        .sub-nav-bar {
+            background-color: #222;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-cinema-filter {
+            background-color: #333;
+            color: #eee;
+            border: none;
+            border-radius: 5px;
+            padding: 8px 18px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-cinema-filter:hover,
+        .btn-cinema-filter.active {
+            background-color: #9400D3;
+            color: white;
+        }
+
+        /* CSS Cards Filmes */
+        .movies-section {
+            padding: 40px 20px;
+        }
+
+        .movie-card {
+            background-color: #300142;
+            border: 1px solid #420455;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(148, 0, 211, 0.4);
+            border-color: #9400D3;
+        }
+
+        .movie-card img {
+            height: 350px;
+            object-fit: cover;
+            width: 100%;
+        }
+
+        .movie-card-body {
+            padding: 15px;
+        }
+
+        .movie-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .movie-desc {
+            font-size: 0.9rem;
+            color: #aaa;
+            line-height: 1.4;
+        }
+
+        .btn-ticket {
+            background-color: #9400D3;
+            color: #000000;
+            border: none;
+            width: 100%;
+            padding: 8px;
+            margin-top: 15px;
+            border-radius: 5px;
+            font-weight: bold;
+
+        }
+
+
+
+        /*CSS Footer*/
+        footer {
+            background-color: #111;
+            border-top: 2px solid #2a043b;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #777;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">EtecCine</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+                aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav me-auto">
+                    <a class="nav-link active" href="#em-cartaz">Filmes em Cartaz</a>
+                    <a class="nav-link"
+                        href="file:///C:/xampp/htdocs/EtecCine/EtecCine/index.html/Tela%20-%20Cartaz.html">Estreia</a>
+                    <a class="nav-link" href="#em-breve">Em Breve</a>
+                </div>
+                <a class="nav-link-btn" href="#">Destaques EtecCine</a>
+            </div>
+        </div>
+    </nav>
+
+
+    <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active"
+                aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"
+                aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"
+                aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="../Imagens/aranha5.jpg" class="d-block w-100" alt="Homem-Aranha">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Homem-Aranha</h5>
+                    <p>Confira os horários das sessões para esta semana.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="../Imagens/Michael Jackson.jpg" class="d-block w-100" alt="Michael Jackson">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Michael Jackson</h5>
+                    <p>A cinebiografia do Rei do Pop chega ao EtecCine.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="../Imagens/todo mundo em pânico.jpg" class="d-block w-100" alt="Todo Mundo em Pânico">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Todo Mundo em Pânico</h5>
+                    <p>Prepare-se para rir com o retorno deste clássico.</p>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions"
+            data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions"
+            data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+
+
+    <div class="container movies-section" id="em-cartaz">
+        <h3 class="mb-4 text-uppercase" style="color: #9400D3; font-weight: bold;">Filmes em Cartaz</h3>
+
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-4">
+
+            <div class="col">
+                <div class="movie-card">
+                    <img src="../Imagens/bob.jpg" alt="Homem-Aranha">
+                    <div class="movie-card-body">
+                        <div class="movie-title">Bob-Esponja</div>
+                        <p class="movie-desc">Bob Esponja: Em Busca da Calça Quadrada acompanha o protagonista em uma
+                            jornada para provar sua bravura. Desesperado para provar ao Sr. Sirigueijo que é um "cara
+                            grande", ele segue o pirata fantasma Holandês Voador até as profundezas do mar, embarcando
+                            na maior aventura de sua vida.</p>
+                        <button class="btn-ticket">Garantir Ingresso</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="movie-card">
+                    <img src="../Imagens/diabo.png" alt="Michael Jackson">
+                    <div class="movie-card-body">
+                        <div class="movie-title">O Diabo Veste Prada</div>
+                        <p class="movie-desc">O Diabo Veste Prada é uma comédia dramática que acompanha a jovem e
+                            inteligente jornalista recém-formada Andrea Sachs. Ela consegue um emprego dos sonhos — mas
+                            um verdadeiro pesadelo de rotina — como assistente. </p>
+                        <button class="btn-ticket">Garantir Ingresso</button>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="col">
+                <div class="movie-card">
+                    <img src="../Imagens/minions.jpg" alt="Todo Mundo em Pânico">
+                    <div class="movie-card-body">
+                        <div class="movie-title">Minions 2 </div>
+                        <p class="movie-desc">Minions 2: A Origem de Gru é uma animação que acompanha a infância de Gru
+                            na década de 1970. Sonhando em entrar para o famoso grupo de vilões Vicious 6, o garoto é
+                            rejeitado, mas conta com a ajuda leal e atrapalhada dos Minions para provar sua maldade e
+                            realizar suas primeiras missões.</p>
+                        <button class="btn-ticket">Garantir Ingresso</button>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="col">
+                <div class="movie-card">
+                    <img src="../Imagens/Supergirl.jpg" alt="Nome do Filme 4">
+                    <div class="movie-card-body">
+                        <div class="movie-title">Supergirl </div>
+                        <p class="movie-desc">Supergirl: Mulher do Amanhã é uma aventura espacial épica e visualmente
+                            marcante, que mostra uma versão mais amadurecida e endurecida da heroína da DC.Em vez da
+                            tradicional história na Terra, o filme acompanha Kara Zor-El em uma jornada pelo espaço
+                            sideral ao lado de uma jovem alienígena em busca de vingança.</p>
+                        <button class="btn-ticket">Garantir Ingresso</button>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="col">
+                <div class="movie-card">
+                    <img src="../Imagens/Toy_Story_5.jpg" alt="Nome do Filme 5">
+                    <div class="movie-card-body">
+                        <div class="movie-title">Toy Story 5</div>
+                        <p class="movie-desc">Em Toy Story 5, a clássica turma de brinquedos enfrenta um desafio
+                            inédito: a tecnologia moderna. Dirigido por Andrew Stanton, o filme mostra os brinquedos
+                            lidando com Lilypad, um tablet infantil com inteligência própria que passa a monopolizar a
+                            atenção de Bonnie, ameaçando o futuro das brincadeiras tradicionais.</p>
+                        <button class="btn-ticket">Garantir Ingresso</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div id="em-breve" class="container mt-5"></div>
+    <h3 class="mb-4 text-uppercase text-center" style="color: #9400D3; font-weight: bold;">Filmes Em Breve</h3>
+
+    <div id="carouselExampleSlidesOnly" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="../Imagens/titia ana.jpg" class="d-block w-100" alt="...">
+            </div>
+            <div class="carousel-item">
+                <img src="../Imagens/Sorria.jpg" class="d-block w-100" alt="...">
+            </div>
+            <div class="carousel-item">
+                <img src="../Imagens/eclipse.jpg" class="d-block w-100" alt="...">
+            </div>
+            <div class="carousel-item">
+                <img src="../Imagens/invocação do mal.jpg" class="d-block w-100" alt="...">
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end mt-3">
+        <a href="file:///C:/xampp/htdocs/EtecCine/EtecCine/index.html/Tela%20-%20Cartaz.html" class="nav-link-btn"
+            style="text-decoration: none;">Ver mais</a>
+    </div>
+
+
+    <footer>
+        <p> 2026 EtecCine.</p>
+    </footer>
+
+
+</body>
+
+</html>
